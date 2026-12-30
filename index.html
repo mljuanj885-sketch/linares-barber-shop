@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linares Barber Shop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>Linares Barber Shop</h1>
+    <p>Cortes, barba y productos</p>
+
+    <nav class="menu">
+      <button class="boton-tab activo" data-seccion="cortes">Cortes</button>
+      <button class="boton-tab" data-seccion="productos">Productos</button>
+      <button class="boton-tab" data-seccion="citas">Horarios y citas</button>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+
+    <section id="cortes" class="seccion activa">
+      <h2>Cortes disponibles</h2>
+
+      <div class="cuadricula">
+        <div class="tarjeta">
+          <img src="https://barbersgroom.com/wp-content/uploads/2026/09/low-fade-haircut-02.webp" alt="Low Fade">
+          <div class="info">
+            <h3>Low Fade</h3>
+            <p>Degradado bajito y limpio alrededor de la oreja.</p>
+            <span class="precio">RD$ 450</span>
+          </div>
+        </div>
+
+        <div class="tarjeta">
+          <img src="https://barbersgroom.com/wp-content/uploads/2026/10/mid-taper-fade-featured.webp" alt="Mid Taper Fade">
+          <div class="info">
+            <h3>Mid Taper Fade</h3>
+            <p>Desvanecido medio con buen volumen arriba.</p>
+            <span class="precio">RD$ 500</span>
+          </div>
+        </div>
+
+        <div class="tarjeta">
+          <img src="https://barbersgroom.com/wp-content/uploads/2026/10/drop-fade-haircut-24.webp" alt="Drop Fade">
+          <div class="info">
+            <h3>Drop Fade</h3>
+            <p>Curva caída en la nuca y textura arriba.</p>
+            <span class="precio">RD$ 550</span>
+          </div>
+        </div>
+
+        <div class="tarjeta">
+          <img src="https://clippersbarbershop-tx.com/wp-content/uploads/2026/03/Beard-Trim-vs.-Beard-Line-Up_-Whats-the-Difference.jpg" alt="Corte y Barba">
+          <div class="info">
+            <h3>Corte + Barba</h3>
+            <p>Recorte completo, perfilado con navaja y aceite.</p>
+            <span class="precio">RD$ 650</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="productos" class="seccion">
+      <h2>Productos en venta</h2>
+
+      <div class="cuadricula">
+        <div class="tarjeta">
+          <div class="info">
+            <h3>Cera mate</h3>
+            <p>Fijación fuerte sin dejar el pelo grasoso.</p>
+            <span class="precio">RD$ 400</span>
+            <button class="btn-agregar" onclick="pedirProducto('Cera mate')">Apartar</button>
+          </div>
+        </div>
+
+        <div class="tarjeta">
+          <div class="info">
+            <h3>Aceite para barba</h3>
+            <p>Suaviza la barba e hidrata la piel.</p>
+            <span class="precio">RD$ 350</span>
+            <button class="btn-agregar" onclick="pedirProducto('Aceite para barba')">Apartar</button>
+          </div>
+        </div>
+
+        <div class="tarjeta">
+          <div class="info">
+            <h3>Aftershave</h3>
+            <p>Refresca después de la afeitada.</p>
+            <span class="precio">RD$ 300</span>
+            <button class="btn-agregar" onclick="pedirProducto('Aftershave')">Apartar</button>
+          </div>
+        </div>
+      </div>
+
+      <p id="aviso-producto" class="aviso"></p>
+    </section>
+
+    <section id="citas" class="seccion">
+      <h2>Horarios y citas</h2>
+
+      <div class="bloque-citas">
+        <div class="caja">
+          <h3>Horario</h3>
+          <ul class="lista-horario">
+            <li>Lunes a viernes: 9:00 AM - 8:00 PM</li>
+            <li>Sábados: 8:30 AM - 9:00 PM</li>
+            <li>Domingos: 10:00 AM - 3:00 PM</li>
+          </ul>
+        </div>
+
+        <div class="caja">
+          <h3>Apartar cita</h3>
+          <form id="form-cita">
+            <input type="text" id="nombre" placeholder="Tu nombre" required>
+            <input type="tel" id="telefono" placeholder="Tu teléfono" required>
+            <select id="servicio" required>
+              <option value="">Elige el servicio</option>
+              <option value="Low Fade">Low Fade - RD$ 450</option>
+              <option value="Mid Taper Fade">Mid Taper Fade - RD$ 500</option>
+              <option value="Drop Fade">Drop Fade - RD$ 550</option>
+              <option value="Corte + Barba">Corte + Barba - RD$ 650</option>
+            </select>
+            <input type="date" id="fecha" required>
+            <input type="time" id="hora" required>
+            <button type="submit" class="btn-guardar">Guardar cita</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="caja mis-citas">
+        <h3>Citas apartadas</h3>
+        <ul id="lista-citas"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Linares Barber Shop</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
